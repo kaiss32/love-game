@@ -38,15 +38,18 @@ button {
 #yes { background:#ff69b4; color:white; }
 #no { background:#444; color:white; }
 
-/* منطقة نحبك */
-#loveContainer {
+/* الكلمات */
+.love {
   position:absolute;
-  inset:0;
-  display:none;
-  overflow:hidden;
-  padding:20px;
   color:white;
-  font-size:18px;
+  font-weight:bold;
+  pointer-events:none;
+  animation: fade 2s forwards;
+}
+
+@keyframes fade {
+  from { opacity:0; transform:scale(0.5); }
+  to { opacity:1; transform:scale(1); }
 }
 </style>
 </head>
@@ -60,14 +63,9 @@ button {
   <button id="no">لالا</button>
 </div>
 
-<div id="loveContainer"></div>
-
 <script>
 const yes = document.getElementById("yes");
 const no = document.getElementById("no");
-const question = document.getElementById("question");
-const buttons = document.getElementById("buttons");
-const container = document.getElementById("loveContainer");
 
 no.onclick = () => {
   let y = yes.getBoundingClientRect();
@@ -84,24 +82,34 @@ no.onclick = () => {
 };
 
 yes.onclick = () => {
-  question.style.display="none";
-  buttons.style.display="none";
-  container.style.display="block";
+  document.getElementById("question").style.display="none";
+  document.getElementById("buttons").style.display="none";
 
   let count = 0;
-  let max = 2000;
+  let max = 1000;
 
   let interval = setInterval(()=>{
     let span = document.createElement("span");
-    span.innerText = "نحبك ";
-    container.appendChild(span);
+    span.className = "love";
+    span.innerText = "نحبك";
+
+    // مكان عشوائي
+    span.style.left = Math.random() * window.innerWidth + "px";
+    span.style.top = Math.random() * window.innerHeight + "px";
+
+    // حجم عشوائي
+    span.style.fontSize = (14 + Math.random() * 30) + "px";
+
+    // دوران عشوائي
+    span.style.transform = "rotate(" + (Math.random()*360) + "deg)";
+
+    document.body.appendChild(span);
 
     count++;
-
     if(count >= max){
       clearInterval(interval);
     }
-  }, 20); // فرق صغير بين كل "نحبك"
+  }, 10); // سرعة الظهور
 };
 </script>
 
